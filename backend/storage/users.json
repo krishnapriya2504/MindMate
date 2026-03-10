@@ -5,5 +5,19 @@
     "email": "krishnapriyakumaran002@gmail.com",
     "hashed_password": "$2b$12$dbjTHUtUKwiQNFceRbfMw.J.JOLK6TgUh83C/QAb9i2Qj/AJvKLti",
     "created_at": "2026-03-10T06:34:11.889825"
+  },
+  {
+    "id": "f3310fad-abda-4c9d-bb72-721955cefcab",
+    "username": "sharp",
+    "email": "santhoshsandy9840l@gmail.com",
+    "hashed_password": "$2b$12$USCI3hoQTVQVDXeEmd79Q.1/bxWd9Vz6JrUeeaOx3iifV2GZVo1nS",
+    "created_at": "2026-03-10T07:28:16.838386"
+  },
+  {
+    "id": "63a9b56a-8f19-4e23-aefb-8427231819cc",
+    "username": "testuser",
+    "email": "test@test.com",
+    "hashed_password": "$2b$12$hvZ./h58uwwAmGL/ttytl.bjjOifMCXzp/fjxIsRQc2TiCy.YAEB6",
+    "created_at": "2026-03-10T07:37:53.114361"
   }
 ]

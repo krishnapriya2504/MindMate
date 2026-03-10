@@ -19,35 +19,38 @@ async def send_message(
     user_id: str = Depends(verify_token),
 ):
     """Process a user message and return an empathetic AI response."""
+    try:
+        # Check content safety first
+        safety_result = check_content_safety(chat.message)
+        if not safety_result["is_safe"]:
+            return ChatResponse(
+                response=safety_result["response"],
+                emotion_detected="concern",
+            )
 
-    # Check content safety first
-    safety_result = check_content_safety(chat.message)
-    if not safety_result["is_safe"]:
+        # Get conversation memory for multi-turn context
+        memory = get_conversation_memory(user_id)
+
+        # Generate response via RAG pipeline
+        result = await get_rag_response(chat.message, memory)
+
+        # Persist chat to storage
+        chat_record = {
+            "id": str(uuid.uuid4()),
+            "user_id": user_id,
+            "user_message": chat.message,
+            "bot_response": result["response"],
+            "timestamp": datetime.utcnow().isoformat(),
+        }
+        append_data("chats.json", chat_record)
+
+        # Update in-memory conversation context
+        add_to_memory(user_id, chat.message, result["response"])
+
         return ChatResponse(
-            response=safety_result["response"],
-            emotion_detected="concern",
+            response=result["response"],
+            emotion_detected=result.get("emotion", "neutral"),
         )
-
-    # Get conversation memory for multi-turn context
-    memory = get_conversation_memory(user_id)
-
-    # Generate response via RAG pipeline
-    result = await get_rag_response(chat.message, memory)
-
-    # Persist chat to storage
-    chat_record = {
-        "id": str(uuid.uuid4()),
-        "user_id": user_id,
-        "user_message": chat.message,
-        "bot_response": result["response"],
-        "timestamp": datetime.utcnow().isoformat(),
-    }
-    append_data("chats.json", chat_record)
-
-    # Update in-memory conversation context
-    add_to_memory(user_id, chat.message, result["response"])
-
-    return ChatResponse(
-        response=result["response"],
-        emotion_detected=result.get("emotion", "neutral"),
-    )
+    except Exception as e:
+        print(f"Error in send_message: {str(e)}")
+        raise HTTPException(status_code=500, detail="An error occurred while processing your message. Please try again.")
