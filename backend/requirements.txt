@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain
+langchain-community
+langchain-openai
+chromadb
+sentence-transformers
+pydantic
+python-jose[cryptography]
+bcrypt
+openai
+xai-sdk
+python-dotenv
